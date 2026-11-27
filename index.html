@@ -1115,7 +1115,7 @@
           instagramHandle: '@visualkreasindo',
           linkedinHandle: 'linkedin.com/in/visualkreasindo',
         },
-        filters: ['Semua', 'Iklan Rumah', 'Iklan Apartemen', 'Timelapsed Content', 'Before-After Video'],
+        filters: ['Semua', 'Iklan Rumah', 'Iklan Apartemen', 'Timelapsed Content', 'Before-After Video', 'Video Clip'],
         /*
          * Untuk menghubungkan video asli, ubah videoSource pada proyek di bawah:
          * - { type: 'mp4', url: 'https://domain-anda.com/video.mp4' }
@@ -1314,6 +1314,25 @@
             directorNotes:
               'Dirancang dalam format 9:16 yang langsung menarik perhatian pada 3 detik pertama untuk kebutuhan promosi media sosial agen properti.',
           },
+          {
+            id: 'reaksi-istri-kunci-rumah-baru',
+            title: 'Reaksi Istri Saat Dikasih Kunci Rumah Baru!',
+            categoryLabel: 'Video Clip',
+            filterCategory: 'Video Clip',
+            description:
+              'Video clip storytelling penuh emosi yang mengabadikan momen haru dan kebahagiaan keluarga saat menerima kunci rumah baru.',
+            client: 'Visual Kreasindo — Video Clip',
+            year: '2026',
+            durationLabel: 'YouTube',
+            durationSeconds: 60,
+            aspectRatio: '16:9',
+            thumbnail: 'https://i.ytimg.com/vi/qSTHqRCP6Xw/maxresdefault.jpg',
+            thumbnailFallback: 'https://i.ytimg.com/vi/qSTHqRCP6Xw/hqdefault.jpg',
+            aiTools: ['Google Flow', 'Google AI Studio', 'Chat GPT', 'Capcut'],
+            videoSource: { type: 'youtube', url: 'https://www.youtube.com/watch?v=qSTHqRCP6Xw' },
+            directorNotes:
+              'Mengedepankan alur cerita sinematik yang hangat dan ekspresif sehingga mampu membangun kedekatan emosional dengan penonton.',
+          },
         ],
         processSteps: [
           {
@@ -1491,6 +1510,17 @@
             : PORTFOLIO_CONFIG.projects.filter(function (p) {
                 return p.filterCategory === activeFilter;
               });
+
+        if (list.length === 0) {
+          portfolioGrid.innerHTML =
+            '<div class="col-span-full rounded-xl border border-[#233449] bg-[#101F30] px-6 py-12 text-center">' +
+            '<p class="text-[15px] font-semibold text-[#F5F7FA]">Belum ada video di kategori ' +
+            escapeHtml(activeFilter) +
+            '.</p>' +
+            '<p class="mt-1.5 text-[13.5px] text-[#AAB6C5]">Video terbaru untuk kategori ini akan segera ditambahkan.</p>' +
+            '</div>';
+          return;
+        }
 
         portfolioGrid.innerHTML = list
           .map(function (project) {
